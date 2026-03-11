@@ -6,6 +6,7 @@ toolchain go1.21.0
 
 require (
 	github.com/elastic/elastic-transport-go/v8 v8.9.0
+	github.com/elastic/go-elasticsearch/v8 v8.19.3
 	go.opentelemetry.io/otel/trace v1.29.0
 )
 
