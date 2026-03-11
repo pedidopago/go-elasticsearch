@@ -55,10 +55,11 @@ type BulkIndexer interface {
 
 // BulkIndexerConfig represents configuration of the indexer.
 type BulkIndexerConfig struct {
-	NumWorkers          int           // The number of workers. Defaults to runtime.NumCPU().
-	FlushBytes          int           // The flush threshold in bytes. Defaults to 5MB.
-	FlushInterval       time.Duration // The flush threshold as duration. Defaults to 30sec.
-	QueueSizeMultiplier int           // The multiplier on the size of the worker queue. Defaults to 1.
+	NumWorkers           int           // The number of workers. Defaults to runtime.NumCPU().
+	FlushBytes           int           // The flush threshold in bytes. Defaults to 5MB.
+	FlushInterval        time.Duration // The flush threshold as duration. Defaults to 30sec.
+	QueueSizeMultiplier  int           // The multiplier on the size of the worker queue. Defaults to 1.
+	MaxConcurrentFlushes int           // The maximum number of concurrent in-flight flush goroutines across all workers. Defaults to NumWorkers*5.
 
 	Client      esapi.Transport         // The Elasticsearch client.
 	Decoder     BulkResponseJSONDecoder // A custom JSON decoder.
@@ -263,12 +264,12 @@ type BulkIndexerDebugLogger interface {
 }
 
 type bulkIndexer struct {
-	wg      sync.WaitGroup
-	queue   chan BulkIndexerItem
-	workers []*worker
-	stats   *bulkIndexerStats
-
-	config BulkIndexerConfig
+	wg       sync.WaitGroup
+	queue    chan BulkIndexerItem
+	workers  []*worker
+	stats    *bulkIndexerStats
+	flushSem chan struct{} // Semaphore bounding total concurrent in-flight flush goroutines.
+	config   BulkIndexerConfig
 }
 
 type bulkIndexerStats struct {
@@ -308,6 +309,10 @@ func NewBulkIndexer(cfg BulkIndexerConfig) (BulkIndexer, error) {
 
 	if cfg.QueueSizeMultiplier <= 0 {
 		cfg.QueueSizeMultiplier = 1
+	}
+
+	if cfg.MaxConcurrentFlushes <= 0 {
+		cfg.MaxConcurrentFlushes = cfg.NumWorkers * 5
 	}
 
 	bi := bulkIndexer{
@@ -387,6 +392,7 @@ func (bi *bulkIndexer) Stats() BulkIndexerStats {
 // init initializes the bulk indexer.
 func (bi *bulkIndexer) init() {
 	bi.queue = make(chan BulkIndexerItem, bi.config.NumWorkers*bi.config.QueueSizeMultiplier)
+	bi.flushSem = make(chan struct{}, bi.config.MaxConcurrentFlushes)
 
 	for i := 1; i <= bi.config.NumWorkers; i++ {
 		bi.wg.Add(1)
@@ -404,12 +410,13 @@ func (bi *bulkIndexer) init() {
 
 // worker represents an indexer worker.
 type worker struct {
-	id     int
-	ch     <-chan BulkIndexerItem
-	bi     *bulkIndexer
-	buf    *bytes.Buffer
-	items  []BulkIndexerItem
-	ticker *time.Ticker
+	id      int
+	ch      <-chan BulkIndexerItem
+	bi      *bulkIndexer
+	buf     *bytes.Buffer
+	items   []BulkIndexerItem
+	ticker  *time.Ticker
+	flushWg sync.WaitGroup // Tracks in-flight async flush goroutines.
 }
 
 // run launches the worker in a goroutine.
@@ -422,6 +429,7 @@ func (w *worker) run() {
 		}
 		defer func() {
 			w.flush(ctx)
+			w.flushWg.Wait() // Wait for all in-flight async flushes to finish before signalling done.
 			w.ticker.Stop()
 			w.bi.wg.Done()
 		}()
@@ -505,22 +513,47 @@ func (w *worker) writeBody(item *BulkIndexerItem) error {
 	return nil
 }
 
-// flush writes out the worker buffer and handles errors.
-// It also restarts the ticker.
-// Returns true to indicate success.
-func (w *worker) flush(ctx context.Context) bool {
-	ok := true
-	if err := w.flushBuffer(ctx); err != nil {
-		ok = false
+// flush swaps out the worker's current buffer and items, then launches an
+// async goroutine to perform the HTTP bulk request and invoke item callbacks.
+// The worker can immediately continue accumulating new items after the swap.
+// A shared semaphore (MaxConcurrentFlushes) is acquired before the goroutine
+// starts, providing backpressure when Elasticsearch is slow.
+func (w *worker) flush(ctx context.Context) {
+	if w.buf.Len() < 1 {
+		w.ticker.Reset(w.bi.config.FlushInterval)
+		return
 	}
+
+	// Swap out the buffer and items so this worker goroutine is never blocked
+	// waiting for the Elasticsearch response.
+	buf := w.buf
+	items := w.items
+	w.buf = bytes.NewBuffer(make([]byte, 0, w.bi.config.FlushBytes))
+	w.items = nil
+
+	// Acquire the shared semaphore before launching. This call blocks the
+	// worker if MaxConcurrentFlushes goroutines are already in-flight,
+	// providing natural backpressure rather than unbounded memory growth.
+	w.bi.flushSem <- struct{}{}
+
+	w.flushWg.Add(1)
+	go func() {
+		defer func() {
+			<-w.bi.flushSem
+			w.flushWg.Done()
+		}()
+		_ = w.flushBuffer(ctx, buf, items)
+	}()
+
 	w.ticker.Reset(w.bi.config.FlushInterval)
-	return ok
 }
 
-// flushBuffer writes out the worker buffer.
+// flushBuffer performs the HTTP bulk request for the provided buf/items and
+// invokes OnSuccess/OnFailure callbacks. It runs in its own goroutine and must
+// not access any worker fields other than w.bi (which is read-only after init).
 //
 //nolint:gocyclo
-func (w *worker) flushBuffer(ctx context.Context) error {
+func (w *worker) flushBuffer(ctx context.Context, buf *bytes.Buffer, items []BulkIndexerItem) error {
 	if w.bi.config.OnFlushStart != nil {
 		ctx = w.bi.config.OnFlushStart(ctx)
 	}
@@ -529,7 +562,7 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 		defer func() { w.bi.config.OnFlushEnd(ctx) }()
 	}
 
-	bufLen := w.buf.Len()
+	bufLen := buf.Len()
 
 	if bufLen < 1 {
 		if w.bi.config.DebugLogger != nil {
@@ -543,23 +576,14 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 		blk BulkIndexerResponse
 	)
 
-	defer func() {
-		w.items = nil
-		if w.buf.Cap() > w.bi.config.FlushBytes {
-			w.buf = bytes.NewBuffer(make([]byte, 0, w.bi.config.FlushBytes))
-		} else {
-			w.buf.Reset()
-		}
-	}()
-
 	if w.bi.config.DebugLogger != nil {
-		w.bi.config.DebugLogger.Printf("[worker-%03d] Flush: %s\n", w.id, w.buf.String())
+		w.bi.config.DebugLogger.Printf("[worker-%03d] Flush: %s\n", w.id, buf.String())
 	}
 
 	atomic.AddUint64(&w.bi.stats.numRequests, 1)
 	req := esapi.BulkRequest{
 		Index: w.bi.config.Index,
-		Body:  w.buf,
+		Body:  buf,
 
 		Pipeline:            w.bi.config.Pipeline,
 		Refresh:             w.bi.config.Refresh,
@@ -592,9 +616,9 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 	start := time.Now()
 	res, err := req.Do(ctx, w.bi.config.Client)
 	if err != nil {
-		atomic.AddUint64(&w.bi.stats.numFailed, uint64(len(w.items)))
+		atomic.AddUint64(&w.bi.stats.numFailed, uint64(len(items)))
 		flushErr := fmt.Errorf("flush: %w", err)
-		w.handleError(ctx, flushErr)
+		w.handleError(ctx, items, flushErr)
 		return flushErr
 	}
 
@@ -602,15 +626,15 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 		defer func() { _ = res.Body.Close() }()
 	}
 	if res.IsError() {
-		atomic.AddUint64(&w.bi.stats.numFailed, uint64(len(w.items)))
+		atomic.AddUint64(&w.bi.stats.numFailed, uint64(len(items)))
 		flushErr := fmt.Errorf("flush: %s", res.String())
-		w.handleError(ctx, flushErr)
+		w.handleError(ctx, items, flushErr)
 		return flushErr
 	}
 
 	if unmarshalErr := w.bi.config.Decoder.UnmarshalFromReader(res.Body, &blk); unmarshalErr != nil {
 		// TODO(karmi): Wrap error (include response struct)
-		w.handleError(ctx, fmt.Errorf("flush: %w", unmarshalErr))
+		w.handleError(ctx, items, fmt.Errorf("flush: %w", unmarshalErr))
 		return fmt.Errorf("flush: error parsing response body: %w", unmarshalErr)
 	}
 
@@ -621,7 +645,7 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 			op   string
 		)
 
-		item = w.items[i]
+		item = items[i]
 		// The Elasticsearch bulk response contains an array of maps like this:
 		//   [ { "index": { ... } }, { "create": { ... } }, ... ]
 		// We range over the map, to set the first key and value as "op" and "info".
@@ -662,19 +686,19 @@ func (w *worker) flushBuffer(ctx context.Context) error {
 	return err
 }
 
-func (w *worker) notifyItemsOnError(ctx context.Context, err error) {
-	for _, item := range w.items {
+func (w *worker) notifyItemsOnError(ctx context.Context, items []BulkIndexerItem, err error) {
+	for _, item := range items {
 		if item.OnFailure != nil {
 			item.OnFailure(ctx, item, BulkIndexerResponseItem{}, err)
 		}
 	}
 }
 
-func (w *worker) handleError(ctx context.Context, err error) {
+func (w *worker) handleError(ctx context.Context, items []BulkIndexerItem, err error) {
 	if w.bi.config.OnError != nil {
 		w.bi.config.OnError(ctx, err)
 	}
-	w.notifyItemsOnError(ctx, err)
+	w.notifyItemsOnError(ctx, items, err)
 }
 
 type defaultJSONDecoder struct{}
