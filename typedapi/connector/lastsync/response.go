@@ -21,7 +21,7 @@
 package lastsync
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/result"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/result"
 )
 
 // Response holds the response body struct for the package lastsync

@@ -39,10 +39,10 @@ import (
 	"strings"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/bytes"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/cattrainedmodelscolumn"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/timeunit"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/bytes"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/cattrainedmodelscolumn"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/timeunit"
 )
 
 const (

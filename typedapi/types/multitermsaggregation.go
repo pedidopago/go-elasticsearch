@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/sortorder"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/termsaggregationcollectmode"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/sortorder"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/termsaggregationcollectmode"
 )
 
 // MultiTermsAggregation type.

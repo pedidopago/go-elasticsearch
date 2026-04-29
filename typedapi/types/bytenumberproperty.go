@@ -28,10 +28,10 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/dynamicmapping"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/onscripterror"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/syntheticsourcekeepenum"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/timeseriesmetrictype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/dynamicmapping"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/onscripterror"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/syntheticsourcekeepenum"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/timeseriesmetrictype"
 )
 
 // ByteNumberProperty type.

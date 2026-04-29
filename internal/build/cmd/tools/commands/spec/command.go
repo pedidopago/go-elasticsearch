@@ -23,10 +23,10 @@ import (
 	"log"
 	"os"
 
-	"github.com/elastic/go-elasticsearch/v8/internal/build/cmd"
-	"github.com/elastic/go-elasticsearch/v8/internal/build/sdk/artifacts"
-	"github.com/elastic/go-elasticsearch/v8/internal/build/sdk/ref"
-	"github.com/elastic/go-elasticsearch/v8/internal/version"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/cmd"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/sdk/artifacts"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/sdk/ref"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/version"
 	"github.com/spf13/cobra"
 )
 

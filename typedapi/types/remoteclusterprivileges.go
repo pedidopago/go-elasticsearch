@@ -27,7 +27,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/remoteclusterprivilege"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/remoteclusterprivilege"
 )
 
 // RemoteClusterPrivileges type.

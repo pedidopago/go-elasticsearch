@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/clusterprivilege"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/clusterprivilege"
 )
 
 // Request holds the request body struct for the package putrole

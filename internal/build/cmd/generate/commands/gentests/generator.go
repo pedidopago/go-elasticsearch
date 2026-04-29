@@ -216,8 +216,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/elastic/go-elasticsearch/v8/esapi"
+	"github.com/pedidopago/go-elasticsearch/v8"
+	"github.com/pedidopago/go-elasticsearch/v8/esapi"
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
 )
 

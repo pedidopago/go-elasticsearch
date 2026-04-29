@@ -40,9 +40,9 @@ import (
 	"strings"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/catthreadpoolcolumn"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/timeunit"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/catthreadpoolcolumn"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/timeunit"
 )
 
 const (

@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/gappolicy"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/normalizemethod"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/gappolicy"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/normalizemethod"
 )
 
 // NormalizeAggregation type.

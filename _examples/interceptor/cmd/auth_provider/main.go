@@ -30,9 +30,9 @@ import (
 	"sync"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
-	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/elastic/go-elasticsearch/v8/_examples/interceptor/internal/fake"
-	"github.com/elastic/go-elasticsearch/v8/_examples/interceptor/internal/redact"
+	"github.com/pedidopago/go-elasticsearch/v8"
+	"github.com/pedidopago/go-elasticsearch/v8/_examples/interceptor/internal/fake"
+	"github.com/pedidopago/go-elasticsearch/v8/_examples/interceptor/internal/redact"
 )
 
 func main() {

@@ -28,7 +28,6 @@ import (
 	"encoding/base64"
 	"errors"
 	"io"
-	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -40,8 +39,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/elastic/go-elasticsearch/v8/esapi"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/esapi"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
 )
@@ -57,7 +56,7 @@ var defaultRoundTripFunc = func(req *http.Request) (*http.Response, error) {
 	response := &http.Response{Header: http.Header{"X-Elastic-Product": []string{"Elasticsearch"}}}
 
 	if req.URL.Path == "/" {
-		response.Body = ioutil.NopCloser(strings.NewReader(`{
+		response.Body = io.NopCloser(strings.NewReader(`{
 		  "version" : {
 			"number" : "8.0.0-SNAPSHOT",
 			"build_flavor" : "default"
@@ -423,7 +422,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid answer with header",
 			response: &http.Response{
 				Header: http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
-				Body:   ioutil.NopCloser(strings.NewReader("{}")),
+				Body:   io.NopCloser(strings.NewReader("{}")),
 			},
 			wantErr: false,
 		},
@@ -431,7 +430,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid answer without header",
 			response: &http.Response{
 				StatusCode: http.StatusOK,
-				Body:       ioutil.NopCloser(strings.NewReader("{}")),
+				Body:       io.NopCloser(strings.NewReader("{}")),
 			},
 			wantErr: true,
 		},
@@ -439,7 +438,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid answer with header and response check",
 			response: &http.Response{
 				Header: http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
-				Body:   ioutil.NopCloser(strings.NewReader("{}")),
+				Body:   io.NopCloser(strings.NewReader("{}")),
 			},
 			wantErr: false,
 		},
@@ -447,7 +446,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid answer without header and response check",
 			response: &http.Response{
 				StatusCode: http.StatusOK,
-				Body:       ioutil.NopCloser(strings.NewReader("{}")),
+				Body:       io.NopCloser(strings.NewReader("{}")),
 			},
 			wantErr: true,
 		},
@@ -461,7 +460,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid request, 500 response",
 			response: &http.Response{
 				StatusCode: http.StatusInternalServerError,
-				Body:       ioutil.NopCloser(strings.NewReader("")),
+				Body:       io.NopCloser(strings.NewReader("")),
 			},
 			requestErr: nil,
 			wantErr:    false,
@@ -470,7 +469,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid request, 404 response",
 			response: &http.Response{
 				StatusCode: http.StatusNotFound,
-				Body:       ioutil.NopCloser(strings.NewReader("")),
+				Body:       io.NopCloser(strings.NewReader("")),
 			},
 			requestErr: nil,
 			wantErr:    false,
@@ -479,7 +478,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid request, 403 response",
 			response: &http.Response{
 				StatusCode: http.StatusForbidden,
-				Body:       ioutil.NopCloser(strings.NewReader("")),
+				Body:       io.NopCloser(strings.NewReader("")),
 			},
 			requestErr: nil,
 			wantErr:    false,
@@ -488,7 +487,7 @@ func TestResponseCheckOnly(t *testing.T) {
 			name: "Valid request, 401 response",
 			response: &http.Response{
 				StatusCode: http.StatusUnauthorized,
-				Body:       ioutil.NopCloser(strings.NewReader("")),
+				Body:       io.NopCloser(strings.NewReader("")),
 			},
 			requestErr: nil,
 			wantErr:    false,
@@ -637,7 +636,7 @@ oftUHvkHS0Vv/LicMEOufFGslb4T9aPJ7oyhoSlz9CfAutDWk/q/
 	}
 	defer res.Body.Close()
 
-	data, _ := ioutil.ReadAll(res.Body)
+	data, _ := io.ReadAll(res.Body)
 	if !bytes.Equal(data, body) {
 		t.Fatalf("unexpected payload returned: expected: %s, got: %s", body, data)
 	}
@@ -722,7 +721,7 @@ func TestCompatibilityHeader(t *testing.T) {
 						return &http.Response{
 							StatusCode: http.StatusOK,
 							Status:     "MOCK",
-							Body:       ioutil.NopCloser(strings.NewReader("{}")),
+							Body:       io.NopCloser(strings.NewReader("{}")),
 						}, nil
 					},
 				},
@@ -730,7 +729,7 @@ func TestCompatibilityHeader(t *testing.T) {
 
 			req := &http.Request{URL: &url.URL{}, Header: make(http.Header)}
 			if test.bodyPresent {
-				req.Body = ioutil.NopCloser(strings.NewReader("{}"))
+				req.Body = io.NopCloser(strings.NewReader("{}"))
 			}
 
 			_, _ = c.Perform(req)
@@ -812,7 +811,7 @@ func TestMetaHeader(t *testing.T) {
 						Header:     http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
 						StatusCode: http.StatusOK,
 						Status:     "OK",
-						Body:       ioutil.NopCloser(strings.NewReader("")),
+						Body:       io.NopCloser(strings.NewReader("")),
 					}, nil
 				},
 			},
@@ -841,7 +840,7 @@ func TestMetaHeader(t *testing.T) {
 						Header:     http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
 						StatusCode: http.StatusOK,
 						Status:     "OK",
-						Body:       ioutil.NopCloser(strings.NewReader("")),
+						Body:       io.NopCloser(strings.NewReader("")),
 					}, nil
 				},
 			},
@@ -868,7 +867,7 @@ func TestNewTypedClient(t *testing.T) {
 					Header:     http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
 					StatusCode: http.StatusOK,
 					Status:     "OK",
-					Body: ioutil.NopCloser(strings.NewReader(`{
+					Body: io.NopCloser(strings.NewReader(`{
 					  "version" : {
 						"number" : "8.0.0-SNAPSHOT",
 						"build_flavor" : "default"
@@ -915,7 +914,7 @@ func TestContentTypeOverride(t *testing.T) {
 						Header:     http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
 						StatusCode: http.StatusOK,
 						Status:     "OK",
-						Body:       ioutil.NopCloser(strings.NewReader("")),
+						Body:       io.NopCloser(strings.NewReader("")),
 					}, nil
 				},
 			},
@@ -942,7 +941,7 @@ func TestContentTypeOverride(t *testing.T) {
 						Header:     http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
 						StatusCode: http.StatusOK,
 						Status:     "OK",
-						Body:       ioutil.NopCloser(strings.NewReader("")),
+						Body:       io.NopCloser(strings.NewReader("")),
 					}, nil
 				},
 			},
@@ -974,7 +973,7 @@ func TestContentTypeOverride(t *testing.T) {
 						Header:     http.Header{"X-Elastic-Product": []string{"Elasticsearch"}},
 						StatusCode: http.StatusOK,
 						Status:     "OK",
-						Body:       ioutil.NopCloser(strings.NewReader("")),
+						Body:       io.NopCloser(strings.NewReader("")),
 					}, nil
 				},
 			},

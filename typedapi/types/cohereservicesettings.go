@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/cohereembeddingtype"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/coheresimilaritytype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/cohereembeddingtype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/coheresimilaritytype"
 )
 
 // CohereServiceSettings type.

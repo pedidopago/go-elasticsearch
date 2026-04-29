@@ -28,7 +28,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/managedby"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/managedby"
 )
 
 // DataStreamIndex type.

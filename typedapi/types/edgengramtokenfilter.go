@@ -28,7 +28,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/edgengramside"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/edgengramside"
 )
 
 // EdgeNGramTokenFilter type.

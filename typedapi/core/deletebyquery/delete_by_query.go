@@ -160,11 +160,11 @@ import (
 	"strings"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/conflicts"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/expandwildcard"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/operator"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/searchtype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/conflicts"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/expandwildcard"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/operator"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/searchtype"
 )
 
 const (

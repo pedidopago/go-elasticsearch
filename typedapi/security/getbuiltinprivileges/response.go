@@ -21,8 +21,8 @@
 package getbuiltinprivileges
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/clusterprivilege"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/remoteclusterprivilege"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/clusterprivilege"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/remoteclusterprivilege"
 )
 
 // Response holds the response body struct for the package getbuiltinprivileges

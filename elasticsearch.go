@@ -35,10 +35,10 @@ import (
 
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi"
 
-	"github.com/elastic/go-elasticsearch/v8/esapi"
-	"github.com/elastic/go-elasticsearch/v8/internal/version"
+	"github.com/pedidopago/go-elasticsearch/v8/esapi"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/version"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
 	tpversion "github.com/elastic/elastic-transport-go/v8/elastictransport/version"

@@ -23,8 +23,8 @@ package putdeepseek
 import (
 	"encoding/json"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/tasktypedeepseek"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/tasktypedeepseek"
 )
 
 // Response holds the response body struct for the package putdeepseek

@@ -23,8 +23,8 @@ package types
 import (
 	"encoding/json"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/icunormalizationmode"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/icunormalizationtype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/icunormalizationmode"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/icunormalizationtype"
 )
 
 // IcuAnalyzer type.

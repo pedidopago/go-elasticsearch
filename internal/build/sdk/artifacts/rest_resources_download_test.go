@@ -27,7 +27,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/elastic/go-elasticsearch/v8/internal/build/sdk/ref"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/sdk/ref"
 	"github.com/hashicorp/go-retryablehttp"
 	"github.com/spf13/afero"
 )

@@ -28,13 +28,13 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/dynamicmapping"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/icucollationalternate"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/icucollationcasefirst"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/icucollationdecomposition"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/icucollationstrength"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/indexoptions"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/syntheticsourcekeepenum"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/dynamicmapping"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/icucollationalternate"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/icucollationcasefirst"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/icucollationdecomposition"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/icucollationstrength"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/indexoptions"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/syntheticsourcekeepenum"
 )
 
 // IcuCollationProperty type.

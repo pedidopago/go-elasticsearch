@@ -38,8 +38,8 @@ import (
 	"time"
 
 	"github.com/elastic/elastic-transport-go/v8/elastictransport"
-	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/elastic/go-elasticsearch/v8/_examples/interceptor/internal/fake"
+	"github.com/pedidopago/go-elasticsearch/v8"
+	"github.com/pedidopago/go-elasticsearch/v8/_examples/interceptor/internal/fake"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"

@@ -23,8 +23,8 @@ package putazureopenai
 import (
 	"encoding/json"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/tasktypeazureopenai"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/tasktypeazureopenai"
 )
 
 // Response holds the response body struct for the package putazureopenai

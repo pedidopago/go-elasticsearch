@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/geoexecution"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/geovalidationmethod"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/geoexecution"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/geovalidationmethod"
 )
 
 // GeoBoundingBoxQuery type.

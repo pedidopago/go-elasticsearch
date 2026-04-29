@@ -25,9 +25,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/elastic/go-elasticsearch/v8/esapi"
-	"github.com/elastic/go-elasticsearch/v8/esutil"
+	"github.com/pedidopago/go-elasticsearch/v8"
+	"github.com/pedidopago/go-elasticsearch/v8/esapi"
+	"github.com/pedidopago/go-elasticsearch/v8/esutil"
 
 	"testing/containertest"
 )

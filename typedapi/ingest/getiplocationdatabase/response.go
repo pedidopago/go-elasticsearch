@@ -21,7 +21,7 @@
 package getiplocationdatabase
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
 )
 
 // Response holds the response body struct for the package getiplocationdatabase

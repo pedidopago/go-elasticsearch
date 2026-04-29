@@ -21,7 +21,7 @@
 package types
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/healthstatus"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/healthstatus"
 )
 
 // TransformStatsHealth type.

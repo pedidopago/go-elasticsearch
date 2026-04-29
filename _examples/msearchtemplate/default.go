@@ -31,9 +31,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/core/msearchtemplate"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/core/msearchtemplate"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
 )
 
 const demoIndex = "msearch-template-demo"

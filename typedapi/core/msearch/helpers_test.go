@@ -21,7 +21,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
 )
 
 func TestMsearch_AddSearch(t *testing.T) {

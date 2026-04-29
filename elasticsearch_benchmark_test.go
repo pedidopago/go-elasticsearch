@@ -22,14 +22,14 @@ package elasticsearch_test
 
 import (
 	"context"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
 	"testing"
 
-	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/elastic/go-elasticsearch/v8/esapi"
+	"github.com/pedidopago/go-elasticsearch/v8"
+	"github.com/pedidopago/go-elasticsearch/v8/esapi"
 )
 
 var defaultResponse = http.Response{
@@ -40,7 +40,7 @@ var defaultResponse = http.Response{
 		"Content-Type":      {"application/json"},
 		"X-Elastic-Product": {"Elasticsearch"},
 	}),
-	Body: ioutil.NopCloser(strings.NewReader(`{}`)),
+	Body: io.NopCloser(strings.NewReader(`{}`)),
 }
 
 type FakeTransport struct {

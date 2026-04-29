@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/geogridtargetformat"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/geogridtiletype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/geogridtargetformat"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/geogridtiletype"
 )
 
 // GeoGridProcessor type.

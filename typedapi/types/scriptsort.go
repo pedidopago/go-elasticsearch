@@ -21,9 +21,9 @@
 package types
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/scriptsorttype"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/sortmode"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/sortorder"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/scriptsorttype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/sortmode"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/sortorder"
 )
 
 // ScriptSort type.

@@ -28,9 +28,9 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/gridaggregationtype"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/gridtype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/gridaggregationtype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/gridtype"
 )
 
 // Request holds the request body struct for the package searchmvt

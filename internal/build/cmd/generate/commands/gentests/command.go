@@ -33,8 +33,8 @@ import (
 	"github.com/spf13/cobra"
 	yaml "gopkg.in/yaml.v3"
 
-	"github.com/elastic/go-elasticsearch/v8/internal/build/cmd"
-	"github.com/elastic/go-elasticsearch/v8/internal/build/utils"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/cmd"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/utils"
 )
 
 var (

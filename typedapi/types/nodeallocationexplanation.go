@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/decision"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/noderole"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/decision"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/noderole"
 )
 
 // NodeAllocationExplanation type.

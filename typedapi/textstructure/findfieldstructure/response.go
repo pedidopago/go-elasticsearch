@@ -21,9 +21,9 @@
 package findfieldstructure
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/ecscompatibilitytype"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/formattype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/ecscompatibilitytype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/formattype"
 )
 
 // Response holds the response body struct for the package findfieldstructure

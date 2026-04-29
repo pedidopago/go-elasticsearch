@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/optype"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/versiontype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/optype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/versiontype"
 )
 
 // ReindexDestination type.

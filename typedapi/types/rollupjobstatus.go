@@ -28,7 +28,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/indexingjobstate"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/indexingjobstate"
 )
 
 // RollupJobStatus type.

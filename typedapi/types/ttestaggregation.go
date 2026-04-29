@@ -21,7 +21,7 @@
 package types
 
 import (
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/ttesttype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/ttesttype"
 )
 
 // TTestAggregation type.

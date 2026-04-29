@@ -27,7 +27,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/keeptypesmode"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/keeptypesmode"
 )
 
 // KeepTypesTokenFilter type.

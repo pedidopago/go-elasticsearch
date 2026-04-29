@@ -28,7 +28,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/elastic/go-elasticsearch/v8/internal/build/sdk/ref"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/sdk/ref"
 )
 
 // DownloadRestResources downloads the rest-resources zip file for the given Elasticsearch version

@@ -28,10 +28,10 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/dynamicmapping"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/geoorientation"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/geostrategy"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/syntheticsourcekeepenum"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/dynamicmapping"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/geoorientation"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/geostrategy"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/syntheticsourcekeepenum"
 )
 
 // GeoShapeProperty type.

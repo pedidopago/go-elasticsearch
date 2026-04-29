@@ -28,8 +28,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/cohereinputtype"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/coheretruncatetype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/cohereinputtype"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/coheretruncatetype"
 )
 
 // CohereTaskSettings type.

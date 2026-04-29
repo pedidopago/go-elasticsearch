@@ -23,8 +23,8 @@ package putanthropic
 import (
 	"encoding/json"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/tasktypeanthropic"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/tasktypeanthropic"
 )
 
 // Response holds the response body struct for the package putanthropic

@@ -28,7 +28,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/elastic/go-elasticsearch/v8/typedapi/types/enums/suggestmode"
+	"github.com/pedidopago/go-elasticsearch/v8/typedapi/types/enums/suggestmode"
 )
 
 // DirectGenerator type.

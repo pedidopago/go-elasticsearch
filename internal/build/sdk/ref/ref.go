@@ -21,7 +21,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/elastic/go-elasticsearch/v8/internal/build/sdk/version"
+	"github.com/pedidopago/go-elasticsearch/v8/internal/build/sdk/version"
 )
 
 type Ref struct {
