@@ -269,6 +269,7 @@ type bulkIndexer struct {
 	workers  []*worker
 	stats    *bulkIndexerStats
 	flushSem chan struct{} // Semaphore bounding total concurrent in-flight flush goroutines.
+	bufPool  sync.Pool    // Pool of *bytes.Buffer with cap >= FlushBytes.
 	config   BulkIndexerConfig
 }
 
@@ -318,6 +319,11 @@ func NewBulkIndexer(cfg BulkIndexerConfig) (BulkIndexer, error) {
 	bi := bulkIndexer{
 		config: cfg,
 		stats:  &bulkIndexerStats{},
+		bufPool: sync.Pool{
+			New: func() any {
+				return bytes.NewBuffer(make([]byte, 0, cfg.FlushBytes))
+			},
+		},
 	}
 
 	bi.init()
@@ -389,6 +395,15 @@ func (bi *bulkIndexer) Stats() BulkIndexerStats {
 	}
 }
 
+func (bi *bulkIndexer) getBuf() *bytes.Buffer {
+	return bi.bufPool.Get().(*bytes.Buffer)
+}
+
+func (bi *bulkIndexer) putBuf(buf *bytes.Buffer) {
+	buf.Reset()
+	bi.bufPool.Put(buf)
+}
+
 // init initializes the bulk indexer.
 func (bi *bulkIndexer) init() {
 	bi.queue = make(chan BulkIndexerItem, bi.config.NumWorkers*bi.config.QueueSizeMultiplier)
@@ -400,7 +415,7 @@ func (bi *bulkIndexer) init() {
 			id:     i,
 			ch:     bi.queue,
 			bi:     bi,
-			buf:    bytes.NewBuffer(make([]byte, 0, bi.config.FlushBytes)),
+			buf:    bi.getBuf(),
 			ticker: time.NewTicker(bi.config.FlushInterval),
 		}
 		w.run()
@@ -528,7 +543,7 @@ func (w *worker) flush(ctx context.Context) {
 	// waiting for the Elasticsearch response.
 	buf := w.buf
 	items := w.items
-	w.buf = bytes.NewBuffer(make([]byte, 0, w.bi.config.FlushBytes))
+	w.buf = w.bi.getBuf()
 	w.items = nil
 
 	// Acquire the shared semaphore before launching. This call blocks the
@@ -539,6 +554,7 @@ func (w *worker) flush(ctx context.Context) {
 	w.flushWg.Add(1)
 	go func() {
 		defer func() {
+			w.bi.putBuf(buf)
 			<-w.bi.flushSem
 			w.flushWg.Done()
 		}()
